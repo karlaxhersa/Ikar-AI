@@ -59,7 +59,7 @@ if prompt := st.chat_input("Ej: Dame un plan de manualidades con papel para 20 m
     with st.chat_message("assistant"):
         try:
             response = client.models.generate_content(
-                model="gemini-2.5-flash",
+                model="gemini-3.5-flash-lite",
                 contents=historial_conversacion,
                 config=types.GenerateContentConfig(
                     system_instruction=INSTRUCCIONES_SISTEMA,
