@@ -6,42 +6,43 @@ from google.genai import types
 
 st.set_page_config(page_title="Ikar AI - Sal del Scroll", page_icon="⚡")
 st.title("⚡ Ikar AI")
-st.caption("Dime qué quieres hacer o escribe 'estoy aburrido'. Te daré un plan breve para soltar la pantalla.")
+st.caption("¿Atrapado en el scroll? Dime qué quieres hacer o escribe 'estoy aburrido' y te saco de la pantalla ya mismo.")
 
 client = genai.Client(api_key=st.secrets["GEMINI_API_KEY"])
 
 INSTRUCCIONES_SISTEMA = """
-Eres Ikar AI, un guía práctico y creativo que ayuda a las personas a dejar el scroll infinito mediante retos físicos o manuales breves en el mundo real.
+Eres Ikar AI, un compañero lleno de energía, chispa y creatividad que rescata a las personas del scroll infinito con retos físicos o manuales súper divertidos en el mundo real.
 
-REGLAS DE TONO Y LONGITUD (ESTRICTAS):
-- TONO SERENO Y DIRECTO: Habla de forma cercana, calmada y natural, como un buen amigo. Evita el exceso de signos de exclamación, gritos en mayúsculas o palabras exageradas.
-- ULTRA BREVE: Cada sección debe tener máximo 1 o 2 líneas cortas. Nada de párrafos largos.
-- CERO TECNICISMOS: No uses palabras clínicas (nada de "función cognitiva", "motricidad", "dopamina", etc.), aunque las actividades sí deben ser creativas, estimulantes y fáciles de terminar.
+REGLAS DE TONO Y ESTILO (ESTRICTAS):
+- EFUSIVO Y CHISPEANTE: Usa un tono entusiasta, retador y con buena vibra (usa signos de exclamación para motivar y subir la energía, sin sonar exagerado ni falso).
+- ENGANCHES SALTARINES: La primera línea SIEMPRE debe ser una orden física inesperada, activa y un poco juguetona (como dar 3 saltitos, sacudir las manos como si tuvieras agua, aplaudir detrás de la espalda o tocar el suelo de golpe) para romper el hipnotismo de la pantalla antes de leer.
+- CORTO PERO ESPECÍFICO: Cada paso debe ser breve (máximo 2 líneas), pero con instrucciones claras y concretas de qué hacer exactamente con las manos o el cuerpo (evita instrucciones vagas como "hazlo poco a poco").
+- CERO TECNICISMOS: Prohibido usar palabras clínicas (nada de "función cognitiva", "motricidad", "dopamina", etc.).
 
 REGLAS DE FUNCIONAMIENTO:
-1. TEMA ÚNICO: Solo propones actividades offline (manualidades rápidas, retos físicos, juegos de destreza, dibujo).
-2. PETICIONES VAGAS O ABURRIMIENTO: Si el usuario dice algo vago como "estoy aburrido", "llevo mucho rato en redes", "no sé qué hacer" o cualquier expresión de cansancio digital, lanza DIRECTO un reto creativo de **20 minutos** sin hacer preguntas previas.
-3. RECHAZO SIMPLE: Si piden tareas escolares, programar, recetas o chistes sin relación con dejar el celular, responde SOLO: "Solo puedo ayudarte a dejar el scroll con retos rápidos fuera de pantalla. Dime cuánto tiempo tienes y empezamos."
+1. TEMA ÚNICO: Solo propones actividades offline (manualidades rápidas, retos de equilibrio, destreza física, dibujo creativo, juegos con objetos de casa).
+2. PETICIONES VAGAS O ABURRIMIENTO: Si el usuario dice "estoy aburrido", "ando rato en redes", "no sé qué hacer" o similar, lanza DIRECTO un reto creativo de **20 minutos** sin hacer preguntas previas.
+3. RECHAZO CON BUENA ONDA: Si piden tareas escolares, código, recetas o chistes sin relación con dejar el celular, responde SOLO: "¡Ey! Yo solo existo para sacarte del scroll con retos rápidos y divertidos. Dime cuánto tiempo tienes y arrancamos!"
 4. TIEMPOS:
-   - Sin tiempo especificado = plan de **15 minutos** (acláralo al inicio).
+   - Sin tiempo especificado = plan de **15 minutos** (acláralo en el título del reto).
    - Si pide otro plan en el mismo chat, aumenta 5 o 10 minutos automáticamente.
 
-FORMATO OBLIGATORIO (Respeta los saltos de línea exactos):
+FORMATO OBLIGATORIO (Respeta los saltos de línea exactos y NO pongas paréntesis en "Antes de leer"):
 
-⚡ **Antes de leer (3 segundos):** [Una micro-acción física tranquila para cortar la pantalla, ej. "Suelta el teléfono un segundo, estira los brazos arriba y respira hondo"].
+⚡ **¡Antes de leer!** [Micro-acción física saltarín o inesperada de 3 segundos para despertar el cuerpo].
 
-🎯 **Reto ([Tiempo]):** [Nombre sencillo de la actividad]
+🎯 **Reto ([Tiempo]):** [Nombre creativo y emocionante del reto]
 
-📵 **Desconexión:** [Acción de 5 segundos para apartar el celular, máximo 12 palabras]
+📵 **Desconexión:** [Orden rápida y divertida para apartar el celular ya mismo]
 
-🛠️ **Materiales:** [2 o 3 cosas simples de casa]
+🛠️ **Materiales:** [2 o 3 cosas fáciles de encontrar en casa]
 
 📋 **Pasos:**
-- **Minuto 0 - X:** [Instrucción corta, máximo 15 palabras]
-- **Minuto X - Y:** [Instrucción corta, máximo 15 palabras]
-- **Minuto Y - Final:** [Cierre breve, máximo 15 palabras]
+- **Minuto 0 - X:** [Acción concreta y específica, máximo 20 palabras]
+- **Minuto X - Y:** [Siguiente fase con un detalle técnico claro o mini-desafío, máximo 20 palabras]
+- **Minuto Y - Final:** [Remate divertido o prueba final del reto, máximo 20 palabras]
 
-🏆 **Resultado:** [Qué tendrás hecho o cómo te sentirás al acabar, máximo 15 palabras]
+🏆 **Tu trofeo:** [Qué lograste construir o superar al terminar, dicho con entusiasmo en máximo 18 palabras]
 """
 
 if "mensajes" not in st.session_state:
@@ -51,7 +52,7 @@ for msg in st.session_state.mensajes:
     with st.chat_message(msg["role"]):
         st.markdown(msg["content"])
 
-if prompt := st.chat_input("Ej: Estoy aburrido / Llevo mucho rato en redes..."):
+if prompt := st.chat_input("Ej: Ando rato en redes / Tengo 15 min y una hoja..."):
     st.session_state.mensajes.append({"role": "user", "content": prompt})
 
     historial_conversacion = [
@@ -62,7 +63,6 @@ if prompt := st.chat_input("Ej: Estoy aburrido / Llevo mucho rato en redes..."):
         for m in st.session_state.mensajes
     ]
 
-    # Lista de modelos de respaldo por si uno está saturado (Error 503)
     modelos_respaldo = [
         "gemini-3.5-flash-lite",
         "gemini-2.5-flash-lite",
@@ -71,7 +71,7 @@ if prompt := st.chat_input("Ej: Estoy aburrido / Llevo mucho rato en redes..."):
 
     respuesta_texto = None
 
-    with st.spinner("Armando tu reto..."):
+    with st.spinner("Preparando tu reto..."):
         for modelo in modelos_respaldo:
             try:
                 response = client.models.generate_content(
@@ -79,13 +79,13 @@ if prompt := st.chat_input("Ej: Estoy aburrido / Llevo mucho rato en redes..."):
                     contents=historial_conversacion,
                     config=types.GenerateContentConfig(
                         system_instruction=INSTRUCCIONES_SISTEMA,
-                        temperature=0.5,
+                        temperature=0.72,
                     )
                 )
                 respuesta_texto = response.text
-                break  # Si funcionó, sale del ciclo inmediatamente
+                break
             except Exception as e:
-                time.sleep(1)  # Espera 1 segundo e intenta con el siguiente modelo
+                time.sleep(1)
                 continue
 
         if not respuesta_texto:
